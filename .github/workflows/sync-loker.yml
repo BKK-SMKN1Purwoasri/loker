@@ -1,0 +1,39 @@
+name: Sync Loker dari Google Spreadsheet
+
+on:
+  schedule:
+    # Jalan otomatis setiap 2 jam sekali (menit ke-0)
+    - cron: '0 */2 * * *'
+  workflow_dispatch: # Supaya bisa dijalankan manual lewat tombol di tab Actions
+
+permissions:
+  contents: write # Izinkan bot menyimpan perubahan file loker.json ke repositori
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Tarik data loker ke loker.json
+        env:
+          GAS_API_URL: ${{ secrets.GAS_API_URL }}
+        run: python scripts/sync_loker.py
+
+      - name: Commit dan push jika ada perubahan loker
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/loker.json
+          if git diff --staged --quiet; then
+            echo "Tidak ada perubahan data loker."
+          else
+            git commit -m "chore: auto-update daftar loker"
+            git push
+          fi
