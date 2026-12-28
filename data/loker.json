@@ -1,5 +1,102 @@
 {
-  "last_updated": "2026-12-28 21:50 UTC",
-  "total": 0,
-  "data": []
+  "last_updated": "2026-12-28 23:25 UTC",
+  "total": 8,
+  "data": [
+    {
+      "id_loker": "AI-1798500222598-56",
+      "posisi": "Admin Penjualan",
+      "perusahaan": "CV Kediri Makmur Sejahtera",
+      "lokasi": "Kota Kediri",
+      "kategori_lokasi": "Dalam Kediri",
+      "jurusan_terkait": "Semua Jurusan / Administrasi Perkantoran",
+      "sumber": "KitaLulus",
+      "link_daftar": "https://www.kitalulus.com/",
+      "deadline": "2026-04-09T17:00:00.000Z",
+      "status": "Aktif"
+    },
+    {
+      "id_loker": "AI-1798500222731-71",
+      "posisi": "Staff Gudang",
+      "perusahaan": "PT Sumber Alfaria Trijaya Tbk (Alfamart)",
+      "lokasi": "Kabupaten Kediri",
+      "kategori_lokasi": "Dalam Kediri",
+      "jurusan_terkait": "Semua Jurusan",
+      "sumber": "JobStreet",
+      "link_daftar": "https://www.jobstreet.co.id/",
+      "deadline": "2026-04-09T17:00:00.000Z",
+      "status": "Aktif"
+    },
+    {
+      "id_loker": "AI-1798500223458-72",
+      "posisi": "Kasir & Store Crew",
+      "perusahaan": "Indomaret Cabang Jombang",
+      "lokasi": "Jombang",
+      "kategori_lokasi": "Luar Kediri",
+      "jurusan_terkait": "Semua Jurusan / Pemasaran",
+      "sumber": "Karir.com",
+      "link_daftar": "https://karir.com/",
+      "deadline": "2026-04-09T17:00:00.000Z",
+      "status": "Aktif"
+    },
+    {
+      "id_loker": "AI-1798500223648-38",
+      "posisi": "Operator Produksi",
+      "perusahaan": "PT Barata Indonesia (Persero)",
+      "lokasi": "Blitar",
+      "kategori_lokasi": "Luar Kediri",
+      "jurusan_terkait": "SMK Teknik Mesin / Teknik Otomotif",
+      "sumber": "LinkedIn",
+      "link_daftar": "https://www.linkedin.com/",
+      "deadline": "2026-04-09T17:00:00.000Z",
+      "status": "Aktif"
+    },
+    {
+      "id_loker": "AI-1798500223819-40",
+      "posisi": "Customer Service",
+      "perusahaan": "Bank Rakyat Indonesia (BRI) Kantor Cabang Nganjuk",
+      "lokasi": "Nganjuk",
+      "kategori_lokasi": "Luar Kediri",
+      "jurusan_terkait": "Semua Jurusan",
+      "sumber": "JobStreet",
+      "link_daftar": "https://www.jobstreet.co.id/",
+      "deadline": "2026-04-09T17:00:00.000Z",
+      "status": "Aktif"
+    },
+    {
+      "id_loker": "AI-1798500223986-95",
+      "posisi": "Sales Executive / Marketing",
+      "perusahaan": "PT Bussan Auto Finance (BAF)",
+      "lokasi": "Tulungagung",
+      "kategori_lokasi": "Luar Kediri",
+      "jurusan_terkait": "Semua Jurusan",
+      "sumber": "Glints",
+      "link_daftar": "https://glints.com/",
+      "deadline": "2026-04-09T17:00:00.000Z",
+      "status": "Aktif"
+    },
+    {
+      "id_loker": "AI-1798500224165-5",
+      "posisi": "Barista & Crew Outlet",
+      "perusahaan": "Kopi Janji Jiwa",
+      "lokasi": "Malang",
+      "kategori_lokasi": "Luar Kediri",
+      "jurusan_terkait": "Semua Jurusan / Tata Boga",
+      "sumber": "KitaLulus",
+      "link_daftar": "https://www.kitalulus.com/",
+      "deadline": "2026-04-09T17:00:00.000Z",
+      "status": "Aktif"
+    },
+    {
+      "id_loker": "AI-1798500224335-58",
+      "posisi": "Kurir / Delivery Rider",
+      "perusahaan": "PT Global Jet Express (J&T Express)",
+      "lokasi": "Surabaya",
+      "kategori_lokasi": "Luar Kediri",
+      "jurusan_terkait": "Semua Jurusan",
+      "sumber": "JobStreet",
+      "link_daftar": "https://www.jobstreet.co.id/",
+      "deadline": "2026-04-09T17:00:00.000Z",
+      "status": "Aktif"
+    }
+  ]
 }
