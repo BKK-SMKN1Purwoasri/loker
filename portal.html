@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portal Alumni &amp; Admin - BKK SMKN 1 Purwoasri</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
+
+  <!-- NAVBAR -->
+  <header class="bg-blue-900 text-white shadow">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
+      <div>
+        <h1 class="text-lg font-bold">Portal Alumni &amp; Admin</h1>
+        <p class="text-blue-200 text-xs">BKK SMK Negeri 1 Purwoasri</p>
+      </div>
+      <div class="flex gap-2 text-sm">
+        <a href="index.html" class="px-3 py-1.5 bg-blue-800 hover:bg-blue-700 rounded-lg">← Loker</a>
+        <a href="cv.html" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 rounded-lg font-semibold">Buat CV</a>
+        <button id="btn-logout" onclick="logout()" class="hidden px-3 py-1.5 bg-rose-600 hover:bg-rose-700 rounded-lg font-semibold cursor-pointer">
+          Keluar
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-5xl mx-auto px-4 py-8 flex-1 w-full">
+
+    <!-- NOTIFIKASI GLOBAL -->
+    <div id="alert-box" class="hidden mb-5 p-3.5 rounded-lg text-sm font-medium border"></div>
+
+    <!-- 1. TAMPILAN BELUM LOGIN (AUTH) -->
+    <section id="auth-section" class="max-w-md mx-auto bg-white p-6 rounded-xl shadow-sm border border-slate-200">
+      <div class="flex border-b border-slate-200 mb-5">
+        <button id="tab-login" onclick="switchAuthTab('login')" class="flex-1 pb-2.5 text-sm font-bold text-blue-900 border-b-2 border-blue-900 cursor-pointer">
+          Login
+        </button>
+        <button id="tab-register" onclick="switchAuthTab('register')" class="flex-1 pb-2.5 text-sm font-semibold text-slate-500 cursor-pointer">
+          Daftar Akun
+        </button>
+      </div>
+
+      <!-- Form Login -->
+      <form id="form-login" onsubmit="handleLogin(event)" class="space-y-4">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Email</label>
+          <input id="login-email" type="email" required placeholder="nama@email.com"
+            class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+          <input id="login-password" type="password" required placeholder="••••••••"
+            class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-blue-900 hover:bg-blue-800 text-white text-sm font-bold rounded-lg cursor-pointer">
+          Masuk ke Portal
+        </button>
+      </form>
+
+      <!-- Form Register -->
+      <form id="form-register" onsubmit="handleRegister(event)" class="hidden space-y-3">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">NISN</label>
+          <input id="reg-nisn" type="text" required placeholder="Contoh: 0071234567"
+            class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Lengkap</label>
+          <input id="reg-nama" type="text" required placeholder="Nama sesuai ijazah"
+            class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Jurusan</label>
+            <input id="reg-jurusan" type="text" required placeholder="TKJ / TKR / dll"
+              class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Tahun Lulus</label>
+            <input id="reg-tahun" type="number" required placeholder="2026"
+              class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Email Aktif</label>
+          <input id="reg-email" type="email" required placeholder="nama@email.com"
+            class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Password</label>
+          <input id="reg-password" type="password" required minlength="6" placeholder="Minimal 6 karakter"
+            class="w-full border rounded-lg px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-blue-600" />
+        </div>
+        <button type="submit" class="w-full py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-lg cursor-pointer">
+          Daftar Sekarang
+        </button>
+      </form>
+    </section>
+
+    <!-- 2. TAMPILAN SUDAH LOGIN (DASHBOARD) -->
+    <section id="dashboard-section" class="hidden space-y-6">
+
+      <!-- Kartu Profil Singkat -->
+      <div class="bg-white p-5 rounded-xl border border-slate-200 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3">
+        <div>
+          <p class="text-xs text-slate-500 uppercase font-semibold tracking-wide" id="user-role-badge">ALUMNI</p>
+          <h2 class="text-xl font-bold text-slate-900" id="user-nama">-</h2>
+          <p class="text-sm text-slate-600">
+            NISN: <span id="user-nisn">-</span> &bull;
+            <span id="user-jurusan">-</span> &bull;
+            Lulus <span id="user-tahun">-</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- FORM TRACER ALUMNI (Untuk Siswa/Alumni) -->
+      <div id="alumni-panel" class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+        <h3 class="text-lg font-bold text-slate-900 border-b pb-2 mb-4">Isi Data Tracer Alumni</h3>
+        <form id="form-tracer" onsubmit="handleTracer(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Status Saat Ini</label>
+            <select id="tr-status" required class="w-full border rounded-lg px-3 py-2 text-sm bg-white outline-none">
+              <option value="Bekerja">Bekerja</option>
+              <option value="Kuliah">Melanjutkan Kuliah</option>
+              <option value="Wirausaha">Wirausaha</option>
+              <option value="Mencari Kerja">Sedang Mencari Kerja</option>
+            </select>
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Perusahaan / Kampus / Usaha</label>
+            <input id="tr-instansi" type="text" required placeholder="Contoh: PT Maju Jaya / Univ. Brawijaya"
+              class="w-full border rounded-lg px-3 py-2 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Posisi Kerja / Program Studi</label>
+            <input id="tr-posisi" type="text" required placeholder="Contoh: Operator Produksi / Teknik Informatika"
+              class="w-full border rounded-lg px-3 py-2 text-sm outline-none" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-slate-600 mb-1">Kota / Kabupaten</label>
+            <input id="tr-kota" type="text" required placeholder="Contoh: Kediri / Surabaya"
+              class="w-full border rounded-lg px-3 py-2 text-sm outline-none" />
+          </div>
+          <div class="sm:col-span-2">
+            <button type="submit" class="px-6 py-2.5 bg-blue-900 hover:bg-blue-800 text-white text-sm font-bold rounded-lg cursor-pointer">
+              Simpan Data Tracer
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- PANEL ADMIN (Hanya muncul jika role === 'admin') -->
+      <div id="admin-panel" class="hidden space-y-6">
+
+        <!-- Tambah Loker Baru -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <h3 class="text-lg font-bold text-slate-900 border-b pb-2 mb-4">Panel Admin: Tambah Loker Baru</h3>
+          <form id="form-loker" onsubmit="handleAddLoker(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Posisi Lowongan</label>
+              <input id="lk-posisi" type="text" required placeholder="Contoh: Admin Gudang" class="w-full border rounded-lg px-3 py-2 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Nama Perusahaan</label>
+              <input id="lk-perusahaan" type="text" required placeholder="PT Contoh Sejahtera" class="w-full border rounded-lg px-3 py-2 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Lokasi Lengkap</label>
+              <input id="lk-lokasi" type="text" required placeholder="Kec. Pare, Kab. Kediri" class="w-full border rounded-lg px-3 py-2 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Kategori Lokasi</label>
+              <select id="lk-kategori" class="w-full border rounded-lg px-3 py-2 text-sm bg-white outline-none">
+                <option value="Dalam Kediri">Dalam Kediri</option>
+                <option value="Luar Kediri">Luar Kediri</option>
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Jurusan Terkait</label>
+              <input id="lk-jurusan" type="text" required placeholder="Semua Jurusan / TKJ / TKR" class="w-full border rounded-lg px-3 py-2 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Sumber (Platform)</label>
+              <input id="lk-sumber" type="text" required placeholder="JobStreet / Glints / KitaLulus" class="w-full border rounded-lg px-3 py-2 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Link Pendaftaran Resmi</label>
+              <input id="lk-link" type="url" required placeholder="https://..." class="w-full border rounded-lg px-3 py-2 text-sm outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-slate-600 mb-1">Batas Lamar (Deadline)</label>
+              <input id="lk-deadline" type="date" required class="w-full border rounded-lg px-3 py-2 text-sm outline-none" />
+            </div>
+            <div class="sm:col-span-2">
+              <button type="submit" class="px-6 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold rounded-lg cursor-pointer">
+                + Publikasikan Loker ke Spreadsheet
+              </button>
+            </div>
+          </form>
+        </div>
+
+        <!-- Rekap Tracer Alumni -->
+        <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
+          <div class="flex justify-between items-center border-b pb-2 mb-4">
+            <h3 class="text-lg font-bold text-slate-900">Rekap Data Tracer Alumni</h3>
+            <button onclick="loadTracerRekap()" class="px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-xs font-semibold rounded-lg cursor-pointer">
+              Muat Ulang Data
+            </button>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+              <thead>
+                <tr class="bg-slate-50 border-b border-slate-200 text-slate-600">
+                  <th class="p-2.5">Nama</th>
+                  <th class="p-2.5">Jurusan</th>
+                  <th class="p-2.5">Lulus</th>
+                  <th class="p-2.5">Status</th>
+                  <th class="p-2.5">Instansi / Usaha</th>
+                  <th class="p-2.5">Posisi / Prodi</th>
+                  <th class="p-2.5">Kota</th>
+                </tr>
+              </thead>
+              <tbody id="tracer-tbody" class="divide-y divide-slate-100">
+                <tr><td colspan="7" class="p-4 text-center text-slate-400">Belum ada data dimuat.</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <script>
+    // === KONFIGURASI: TEMPEL URL WEB APP APPS SCRIPT KAMU DI SINI ===
+    const GAS_API_URL = 'GANTI_DENGAN_URL_APPS_SCRIPT_KAMU';
+
+    function showAlert(msg, type = 'success') {
+      const box = document.getElementById('alert-box');
+      box.textContent = msg;
+      box.className = type === 'success'
+        ? 'mb-5 p-3.5 rounded-lg text-sm font-medium border bg-emerald-50 border-emerald-200 text-emerald-800'
+        : 'mb-5 p-3.5 rounded-lg text-sm font-medium border bg-rose-50 border-rose-200 text-rose-800';
+      box.classList.remove('hidden');
+      setTimeout(() => box.classList.add('hidden'), 5000);
+    }
+
+    function switchAuthTab(tab) {
+      const isLogin = tab === 'login';
+      document.getElementById('form-login').classList.toggle('hidden', !isLogin);
+      document.getElementById('form-register').classList.toggle('hidden', isLogin);
+      document.getElementById('tab-login').className = isLogin
+        ? 'flex-1 pb-2.5 text-sm font-bold text-blue-900 border-b-2 border-blue-900 cursor-pointer'
+        : 'flex-1 pb-2.5 text-sm font-semibold text-slate-500 cursor-pointer';
+      document.getElementById('tab-register').className = !isLogin
+        ? 'flex-1 pb-2.5 text-sm font-bold text-blue-900 border-b-2 border-blue-900 cursor-pointer'
+        : 'flex-1 pb-2.5 text-sm font-semibold text-slate-500 cursor-pointer';
+    }
+
+    async function postAPI(payload) {
+      const res = await fetch(GAS_API_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' }, // Menghindari blokir CORS preflight di Apps Script
+        body: JSON.stringify(payload)
+      });
+      return res.json();
+    }
+
+    async function handleRegister(e) {
+      e.preventDefault();
+      const payload = {
+        action: 'register',
+        nisn: document.getElementById('reg-nisn').value.trim(),
+        nama: document.getElementById('reg-nama').value.trim(),
+        jurusan: document.getElementById('reg-jurusan').value.trim(),
+        tahun_lulus: document.getElementById('reg-tahun').value.trim(),
+        email: document.getElementById('reg-email').value.trim(),
+        password: document.getElementById('reg-password').value
+      };
+      const res = await postAPI(payload);
+      if (res.success) {
+        showAlert(res.message, 'success');
+        document.getElementById('form-register').reset();
+        switchAuthTab('login');
+      } else {
+        showAlert(res.message, 'error');
+      }
+    }
+
+    async function handleLogin(e) {
+      e.preventDefault();
+      const payload = {
+        action: 'login',
+        email: document.getElementById('login-email').value.trim(),
+        password: document.getElementById('login-password').value
+      };
+      const res = await postAPI(payload);
+      if (res.success) {
+        localStorage.setItem('bkk_token', res.token);
+        localStorage.setItem('bkk_user', JSON.stringify(res.user));
+        renderDashboard();
+        showAlert('Berhasil login!', 'success');
+      } else {
+        showAlert(res.message, 'error');
+      }
+    }
+
+    async function handleTracer(e) {
+      e.preventDefault();
+      const token = localStorage.getItem('bkk_token');
+      const payload = {
+        action: 'submit_tracer',
+        token,
+        status_alumni: document.getElementById('tr-status').value,
+        nama_instansi: document.getElementById('tr-instansi').value.trim(),
+        posisi_atau_prodi: document.getElementById('tr-posisi').value.trim(),
+        kota: document.getElementById('tr-kota').value.trim()
+      };
+      const res = await postAPI(payload);
+      if (res.success) {
+        showAlert(res.message, 'success');
+        document.getElementById('form-tracer').reset();
+      } else {
+        showAlert(res.message, 'error');
+      }
+    }
+
+    async function handleAddLoker(e) {
+      e.preventDefault();
+      const token = localStorage.getItem('bkk_token');
+      const payload = {
+        action: 'add_loker',
+        token,
+        posisi: document.getElementById('lk-posisi').value.trim(),
+        perusahaan: document.getElementById('lk-perusahaan').value.trim(),
+        lokasi: document.getElementById('lk-lokasi').value.trim(),
+        kategori_lokasi: document.getElementById('lk-kategori').value,
+        jurusan_terkait: document.getElementById('lk-jurusan').value.trim(),
+        sumber: document.getElementById('lk-sumber').value.trim(),
+        link_daftar: document.getElementById('lk-link').value.trim(),
+        deadline: document.getElementById('lk-deadline').value
+      };
+      const res = await postAPI(payload);
+      if (res.success) {
+        showAlert(res.message + ' (Akan tampil di halaman utama setelah sinkronisasi GitHub Actions)', 'success');
+        document.getElementById('form-loker').reset();
+      } else {
+        showAlert(res.message, 'error');
+      }
+    }
+
+    async function loadTracerRekap() {
+      const token = localStorage.getItem('bkk_token');
+      const tbody = document.getElementById('tracer-tbody');
+      tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-slate-500">Memuat data...</td></tr>';
+
+      const res = await postAPI({ action: 'get_tracer', token });
+      if (!res.success) {
+        showAlert(res.message, 'error');
+        return;
+      }
+
+      if (!res.data.length) {
+        tbody.innerHTML = '<tr><td colspan="7" class="p-4 text-center text-slate-400">Belum ada data tracer alumni.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = res.data.map(row => `
+        <tr class="hover:bg-slate-50">
+          <td class="p-2.5 font-medium">${row.nama || '-'}</td>
+          <td class="p-2.5">${row.jurusan || '-'}</td>
+          <td class="p-2.5">${row.tahun_lulus || '-'}</td>
+          <td class="p-2.5">${row.status_alumni || '-'}</td>
+          <td class="p-2.5">${row.nama_instansi || '-'}</td>
+          <td class="p-2.5">${row.posisi_atau_prodi || '-'}</td>
+          <td class="p-2.5">${row.kota || '-'}</td>
+        </tr>
+      `).join('');
+    }
+
+    function renderDashboard() {
+      const userRaw = localStorage.getItem('bkk_user');
+      if (!userRaw) {
+        document.getElementById('auth-section').classList.remove('hidden');
+        document.getElementById('dashboard-section').classList.add('hidden');
+        document.getElementById('btn-logout').classList.add('hidden');
+        return;
+      }
+
+      const user = JSON.parse(userRaw);
+      document.getElementById('auth-section').classList.add('hidden');
+      document.getElementById('dashboard-section').classList.remove('hidden');
+      document.getElementById('btn-logout').classList.remove('hidden');
+
+      document.getElementById('user-role-badge').textContent = user.role === 'admin' ? 'ADMINISTRATOR BKK' : 'ALUMNI / SISWA';
+      document.getElementById('user-nama').textContent = user.nama;
+      document.getElementById('user-nisn').textContent = user.nisn;
+      document.getElementById('user-jurusan').textContent = user.jurusan;
+      document.getElementById('user-tahun').textContent = user.tahun_lulus;
+
+      if (user.role === 'admin') {
+        document.getElementById('admin-panel').classList.remove('hidden');
+        loadTracerRekap();
+      } else {
+        document.getElementById('admin-panel').classList.add('hidden');
+      }
+    }
+
+    function logout() {
+      localStorage.removeItem('bkk_token');
+      localStorage.removeItem('bkk_user');
+      renderDashboard();
+      showAlert('Kamu telah keluar dari portal.', 'success');
+    }
+
+    // Cek sesi login saat halaman dibuka
+    renderDashboard();
+  </script>
+
+</body>
+</html>
