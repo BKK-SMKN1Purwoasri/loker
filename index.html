@@ -134,7 +134,7 @@
 
 async function loadLoker() {
   try {
-    const res = await fetch('loker.json?t=' + Date.now());
+    const res = await fetch('data/loker.json?t=' + Date.now());
     if (!res.ok) throw new Error('HTTP ' + res.status + ' saat memuat loker.json');
     const json = await res.json();
 
