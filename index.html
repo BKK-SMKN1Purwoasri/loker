@@ -56,88 +56,106 @@
     }
   </style>
 </head>
-<body class="text-slate-800 font-sans">
+<body class="text-slate-800 font-sans flex flex-col min-h-screen">
 
-  <!-- 2. Elemen HTML Overlay & Kanvas Animasi (Tepat setelah <body>) -->
+  <!-- 2. Elemen HTML Overlay & Kanvas Animasi -->
   <div id="bg-overlay"></div>
   <div id="fog-layer" class="fog-layer"></div>
   <canvas id="weather-canvas"></canvas>
 
   <!-- Header Navbar -->
   <header class="bg-blue-950/95 backdrop-blur-sm text-white shadow-md sticky top-0 z-30">
-  <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
-    
-    <!-- KIRI: Judul Portal -->
-    <div class="text-center md:text-left">
-      <h1 class="text-xl sm:text-2xl font-bold tracking-tight">BKK SMKN 1 Purwoasri</h1>
-      <p class="text-blue-200 text-xs">Portal Informasi Lowongan Kerja Resmi &amp; Terkini</p>
-    </div>
+    <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+      
+      <!-- KIRI: Judul Portal -->
+      <div class="text-center md:text-left">
+        <h1 class="text-xl sm:text-2xl font-bold tracking-tight">BKK SMKN 1 Purwoasri</h1>
+        <p class="text-blue-200 text-xs">Portal Informasi Lowongan Kerja Resmi &amp; Terkini</p>
+      </div>
 
-    <!-- TENGAH: 3 Logo Resmi Berdampingan -->
-    <div class="flex items-center justify-center gap-3 sm:gap-4 bg-white/10 px-4 py-1.5 rounded-xl border border-white/15">
-      <img src="logo_jatim.png" alt="Logo Jawa Timur"
-           class="h-9 sm:h-11 w-auto object-contain drop-shadow" />
-      <img src="logo_smk.png" alt="Logo SMKN 1 Purwoasri"
-           class="h-9 sm:h-11 w-auto object-contain drop-shadow" />
-      <img src="bkk_pwa.png" alt="Logo BKK SMKN 1 Purwoasri"
-           class="h-9 sm:h-11 w-auto object-contain drop-shadow" />
-    </div>
+      <!-- TENGAH: 3 Logo Resmi Berdampingan -->
+      <div class="flex items-center justify-center gap-3 sm:gap-4 bg-white/10 px-4 py-1.5 rounded-xl border border-white/15">
+        <img src="logo_jatim.png" alt="Logo Jawa Timur"
+             class="h-9 sm:h-11 w-auto object-contain drop-shadow" />
+        <img src="logo_smk.png" alt="Logo SMKN 1 Purwoasri"
+             class="h-9 sm:h-11 w-auto object-contain drop-shadow" />
+        <img src="bkk_pwa.png" alt="Logo BKK SMKN 1 Purwoasri"
+             class="h-9 sm:h-11 w-auto object-contain drop-shadow" />
+      </div>
 
-    <!-- KANAN: Tombol Aksi -->
-    <div class="flex items-center gap-2.5 text-sm">
-      <a href="cv.html"
-         class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-semibold transition flex items-center gap-1.5">
-        Buat CV ATS
-      </a>
-      <a href="portal.html"
-         class="px-3.5 py-2 bg-blue-700 hover:bg-blue-600 text-white rounded-lg font-semibold transition">
-        Sign In / Sign Up
-      </a>
-    </div>
+      <!-- KANAN: Tombol Aksi -->
+      <div class="flex items-center gap-2.5 text-sm">
+        <a href="cv.html"
+           class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-semibold transition flex items-center gap-1.5">
+          Buat CV ATS
+        </a>
+        <a id="btnAuthNav" href="portal.html"
+           class="px-3.5 py-2 bg-blue-700 hover:bg-blue-600 text-white rounded-lg font-semibold transition">
+          Sign In / Sign Up
+        </a>
+      </div>
 
-  </div>
-</header>
+    </div>
+  </header>
 
   <!-- Konten Utama -->
-  <main class="max-w-7xl mx-auto px-4 py-6">
+  <main class="max-w-7xl mx-auto px-4 py-6 flex-1 w-full">
 
-    <!-- Panel Pencarian & Filter -->
-    <section class="bg-white/90 backdrop-blur-md rounded-2xl shadow-sm border border-white/60 p-4 md:p-5 mb-6">
-      <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
-        <div class="md:col-span-6">
-          <input id="searchInput" type="text" placeholder="Cari posisi, perusahaan, atau jurusan..."
-            oninput="renderLoker()"
-            class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
-        </div>
-        <div class="md:col-span-3">
-          <select id="filterLokasi" onchange="renderLoker()"
-            class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
-            <option value="">Semua Lokasi</option>
-            <option value="Dalam Kediri">Dalam Kediri</option>
-            <option value="Luar Kediri">Luar Kediri</option>
-          </select>
-        </div>
-        <div class="md:col-span-3">
-          <select id="filterSumber" onchange="renderLoker()"
-            class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
-            <option value="">Semua Sumber</option>
-          </select>
-        </div>
+    <!-- A. TAMPILAN JIKA USER / ALUMNI BELUM LOGIN -->
+    <section id="loginRequiredBox" class="hidden max-w-lg mx-auto my-12 bg-white/95 backdrop-blur-md p-8 rounded-2xl border border-white/60 shadow-lg text-center">
+      <div class="w-16 h-16 mx-auto mb-4 rounded-full bg-blue-100 text-blue-900 flex items-center justify-center text-3xl shadow-inner">
+        🔒
       </div>
-      <div class="mt-3 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2">
-        <span id="infoJumlah">Memuat data lowongan...</span>
-        <span id="infoCuaca" class="font-medium text-blue-900"></span>
-      </div>
+      <h2 class="text-xl font-bold text-slate-900 mb-2">Khusus Alumni &amp; Siswa SMKN 1 Purwoasri</h2>
+      <p class="text-sm text-slate-600 mb-6 leading-relaxed">
+        Silakan masuk (<strong>Sign In</strong>) atau daftar akun terlebih dahulu melalui Portal Alumni untuk melihat daftar lengkap lowongan kerja resmi dan terbaru.
+      </p>
+      <a href="portal.html"
+         class="inline-block px-6 py-2.5 bg-blue-900 hover:bg-blue-800 text-white text-sm font-bold rounded-xl shadow transition">
+        Sign In / Daftar Akun →
+      </a>
     </section>
 
-    <!-- Daftar Kartu Loker -->
-    <section id="lokerGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-      <!-- Kartu loker dirender otomatis dari loker.json -->
-    </section>
+    <!-- B. TAMPILAN JIKA USER / ALUMNI SUDAH LOGIN -->
+    <div id="lokerSection" class="hidden">
+      <!-- Panel Pencarian & Filter -->
+      <section class="bg-white/90 backdrop-blur-md rounded-2xl shadow-sm border border-white/60 p-4 md:p-5 mb-6">
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-3">
+          <div class="md:col-span-6">
+            <input id="searchInput" type="text" placeholder="Cari posisi, perusahaan, atau jurusan..."
+              oninput="renderLoker()"
+              class="w-full px-4 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div class="md:col-span-3">
+            <select id="filterLokasi" onchange="renderLoker()"
+              class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              <option value="">Semua Lokasi</option>
+              <option value="Dalam Kediri">Dalam Kediri</option>
+              <option value="Luar Kediri">Luar Kediri</option>
+            </select>
+          </div>
+          <div class="md:col-span-3">
+            <select id="filterSumber" onchange="renderLoker()"
+              class="w-full px-3 py-2.5 bg-white border border-slate-300 rounded-xl text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+              <option value="">Semua Sumber</option>
+            </select>
+          </div>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center justify-between text-xs text-slate-600 gap-2">
+          <span id="infoJumlah">Memuat data lowongan...</span>
+          <span id="infoCuaca" class="font-medium text-blue-900"></span>
+        </div>
+      </section>
 
-    <!-- Pesan Kosong -->
-    <div id="emptyState" class="hidden text-center py-12 bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200 mt-4">
-      <p class="text-slate-600 font-medium">Tidak ada lowongan yang sesuai dengan pencarian.</p>
+      <!-- Daftar Kartu Loker -->
+      <section id="lokerGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- Kartu loker dirender otomatis dari loker.json -->
+      </section>
+
+      <!-- Pesan Kosong -->
+      <div id="emptyState" class="hidden text-center py-12 bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200 mt-4">
+        <p class="text-slate-600 font-medium">Tidak ada lowongan yang sesuai dengan pencarian.</p>
+      </div>
     </div>
 
   </main>
@@ -147,58 +165,89 @@
     <p>&copy; 2026 Bursa Kerja Khusus (BKK) SMK Negeri 1 Purwoasri</p>
   </footer>
 
-  <!-- Script Memuat Data Loker dari loker.json -->
+  <!-- Script Cek Login & Memuat Data Loker dari loker.json -->
   <script>
     let semuaLoker = [];
 
-async function loadLoker() {
-  try {
-    const res = await fetch('data/loker.json?t=' + Date.now());
-    if (!res.ok) throw new Error('HTTP ' + res.status + ' saat memuat loker.json');
-    const json = await res.json();
+    function cekLoginDanMuatLoker() {
+      const token = localStorage.getItem('bkk_token');
+      const userRaw = localStorage.getItem('bkk_user');
 
-    // Otomatis deteksi apakah JSON berupa array langsung [...] atau dibungkus objek
-    const rawList = Array.isArray(json)
-      ? json
-      : (json.data || json.loker || json.items || []);
+      const loginBox = document.getElementById('loginRequiredBox');
+      const lokerSection = document.getElementById('lokerSection');
+      const btnAuthNav = document.getElementById('btnAuthNav');
 
-    semuaLoker = rawList.filter(item =>
-      String(item.status || 'Aktif').trim().toLowerCase() === 'aktif'
-    );
+      if (!token || !userRaw) {
+        // Belum login -> sembunyikan daftar loker, tampilkan kartu ajakan login
+        loginBox.classList.remove('hidden');
+        lokerSection.classList.add('hidden');
+        return;
+      }
 
-    // Isi dropdown sumber secara dinamis (hindari duplikat)
-    const selectSumber = document.getElementById('filterSumber');
-    selectSumber.innerHTML = '<option value="">Semua Sumber</option>';
-    const sumberSet = new Set(semuaLoker.map(l => String(l.sumber || '').trim()).filter(Boolean));
-    sumberSet.forEach(s => {
-      const opt = document.createElement('option');
-      opt.value = s;
-      opt.textContent = s;
-      selectSumber.appendChild(opt);
-    });
+      // Sudah login -> tampilkan nama / dashboard di navbar
+      try {
+        const user = JSON.parse(userRaw);
+        if (btnAuthNav && user) {
+          btnAuthNav.textContent = user.role === 'admin'
+            ? 'Dashboard Admin'
+            : `Halo, ${String(user.nama || 'Alumni').split(' ')[0]}`;
+        }
+      } catch (e) {
+        console.warn('Gagal membaca bkk_user:', e);
+      }
 
-    renderLoker();
-  } catch (err) {
-    document.getElementById('infoJumlah').textContent = 'Gagal memuat loker.json (' + err.message + ')';
-    console.error(err);
-  }
-}
-  function renderLoker() {
-    const q = document.getElementById('searchInput').value.toLowerCase().trim();
-    const loc = document.getElementById('filterLokasi').value.toLowerCase();
-    const src = document.getElementById('filterSumber').value.toLowerCase();
+      // Tampilkan bagian loker & muat data
+      loginBox.classList.add('hidden');
+      lokerSection.classList.remove('hidden');
+      loadLoker();
+    }
 
-    const filtered = semuaLoker.filter(item => {
-    const text = `${item.posisi || ''} ${item.perusahaan || ''} ${item.lokasi || ''} ${item.jurusan_terkait || ''}`.toLowerCase();
-    const matchQ = !q || text.includes(q);
+    async function loadLoker() {
+      try {
+        const res = await fetch('data/loker.json?t=' + Date.now());
+        if (!res.ok) throw new Error('HTTP ' + res.status + ' saat memuat loker.json');
+        const json = await res.json();
 
-    // Lebih fleksibel: cek kategori_lokasi, kategori, atau isi teks lokasi
-    const itemKat = String(item.kategori_lokasi || item.kategori || item.lokasi || '').toLowerCase();
-    const matchLoc = !loc || itemKat.includes(loc) || (loc === 'dalam kediri' && itemKat.includes('kediri')) || (loc === 'luar kediri' && !itemKat.includes('kediri'));
+        const rawList = Array.isArray(json)
+          ? json
+          : (json.data || json.loker || json.items || []);
 
-    const matchSrc = !src || String(item.sumber || '').toLowerCase() === src;
-    return matchQ && matchLoc && matchSrc;
-  });
+        semuaLoker = rawList.filter(item =>
+          String(item.status || 'Aktif').trim().toLowerCase() === 'aktif'
+        );
+
+        const selectSumber = document.getElementById('filterSumber');
+        selectSumber.innerHTML = '<option value="">Semua Sumber</option>';
+        const sumberSet = new Set(semuaLoker.map(l => String(l.sumber || '').trim()).filter(Boolean));
+        sumberSet.forEach(s => {
+          const opt = document.createElement('option');
+          opt.value = s;
+          opt.textContent = s;
+          selectSumber.appendChild(opt);
+        });
+
+        renderLoker();
+      } catch (err) {
+        document.getElementById('infoJumlah').textContent = 'Gagal memuat loker.json (' + err.message + ')';
+        console.error(err);
+      }
+    }
+
+    function renderLoker() {
+      const q = document.getElementById('searchInput').value.toLowerCase().trim();
+      const loc = document.getElementById('filterLokasi').value.toLowerCase();
+      const src = document.getElementById('filterSumber').value.toLowerCase();
+
+      const filtered = semuaLoker.filter(item => {
+        const text = `${item.posisi || ''} ${item.perusahaan || ''} ${item.lokasi || ''} ${item.jurusan_terkait || ''}`.toLowerCase();
+        const matchQ = !q || text.includes(q);
+
+        const itemKat = String(item.kategori_lokasi || item.kategori || item.lokasi || '').toLowerCase();
+        const matchLoc = !loc || itemKat.includes(loc) || (loc === 'dalam kediri' && itemKat.includes('kediri')) || (loc === 'luar kediri' && !itemKat.includes('kediri'));
+
+        const matchSrc = !src || String(item.sumber || '').toLowerCase() === src;
+        return matchQ && matchLoc && matchSrc;
+      });
 
       const grid = document.getElementById('lokerGrid');
       const empty = document.getElementById('emptyState');
@@ -211,52 +260,50 @@ async function loadLoker() {
       }
       empty.classList.add('hidden');
 
-      // Daftar warna muda (pastel) untuk kartu loker
-const warnaKartu = [
-  'bg-green-100/95 border-green-300',    // hijau muda
-  'bg-blue-100/95 border-blue-300',      // biru muda
-  'bg-pink-100/95 border-pink-300',      // merah muda
-  'bg-orange-100/95 border-orange-300',  // oranye muda
-  'bg-yellow-100/95 border-yellow-300',  // kuning muda
-  'bg-purple-100/95 border-purple-300',  // ungu muda
-  'bg-teal-100/95 border-teal-300',      // tosca muda
-  'bg-rose-100/95 border-rose-300'       // rose muda
-];
+      const warnaKartu = [
+        'bg-green-100/95 border-green-300',
+        'bg-blue-100/95 border-blue-300',
+        'bg-pink-100/95 border-pink-300',
+        'bg-orange-100/95 border-orange-300',
+        'bg-yellow-100/95 border-yellow-300',
+        'bg-purple-100/95 border-purple-300',
+        'bg-teal-100/95 border-teal-300',
+        'bg-rose-100/95 border-rose-300'
+      ];
 
-filtered.forEach(item => {
-  const link = item.link_daftar || '#';
-  // Pilih warna pastel secara acak untuk setiap kartu
-  const warnaAcak = warnaKartu[Math.floor(Math.random() * warnaKartu.length)];
+      filtered.forEach(item => {
+        const link = item.link_daftar || '#';
+        const warnaAcak = warnaKartu[Math.floor(Math.random() * warnaKartu.length)];
 
-  const card = document.createElement('article');
-  card.className = `${warnaAcak} rounded-2xl shadow-md border p-5 flex flex-col justify-between hover:shadow-lg transition`;
-  card.innerHTML = `
-    <div>
-      <div class="flex items-start justify-between gap-2 mb-2">
-        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 text-blue-900 shadow-sm">${item.sumber || 'BKK'}</span>
-        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/80 text-emerald-800 shadow-sm">${item.kategori_lokasi || 'Kediri'}</span>
-      </div>
-      <h2 class="text-base font-bold text-slate-900 leading-snug mb-1">${item.posisi || '-'}</h2>
-      <p class="text-sm font-semibold text-slate-700 mb-3">${item.perusahaan || '-'}</p>
-      <div class="space-y-1 text-xs text-slate-700 mb-4">
-        <p>📍 ${item.lokasi || '-'}</p>
-        <p>🎓 ${item.jurusan_terkait || 'Semua Jurusan'}</p>
-        <p>📅 Batas: ${item.deadline ? String(item.deadline).split('T')[0] : '-'}</p>
-      </div>
-    </div>
-    <a href="${link}" target="_blank" rel="noopener noreferrer"
-       class="w-full text-center py-2.5 px-4 bg-blue-900 hover:bg-blue-800 text-white rounded-xl text-sm font-semibold shadow transition">
-      Lamar Sekarang →
-    </a>
-  `;
-  grid.appendChild(card);
-});
+        const card = document.createElement('article');
+        card.className = `${warnaAcak} rounded-2xl shadow-md border p-5 flex flex-col justify-between hover:shadow-lg transition`;
+        card.innerHTML = `
+          <div>
+            <div class="flex items-start justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-semibold bg-white/80 text-blue-900 shadow-sm">${item.sumber || 'BKK'}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white/80 text-emerald-800 shadow-sm">${item.kategori_lokasi || 'Kediri'}</span>
+            </div>
+            <h2 class="text-base font-bold text-slate-900 leading-snug mb-1">${item.posisi || '-'}</h2>
+            <p class="text-sm font-semibold text-slate-700 mb-3">${item.perusahaan || '-'}</p>
+            <div class="space-y-1 text-xs text-slate-700 mb-4">
+              <p>📍 ${item.lokasi || '-'}</p>
+              <p>🎓 ${item.jurusan_terkait || 'Semua Jurusan'}</p>
+              <p>📅 Batas: ${item.deadline ? String(item.deadline).split('T')[0] : '-'}</p>
+            </div>
+          </div>
+          <a href="${link}" target="_blank" rel="noopener noreferrer"
+             class="w-full text-center py-2.5 px-4 bg-blue-900 hover:bg-blue-800 text-white rounded-xl text-sm font-semibold shadow transition">
+            Lamar Sekarang →
+          </a>
+        `;
+        grid.appendChild(card);
+      });
     }
 
-    loadLoker();
+    cekLoginDanMuatLoker();
   </script>
 
-  <!-- 3. JavaScript Animasi Cuaca Dinamis (Sebelum </body>) -->
+  <!-- 3. JavaScript Animasi Cuaca Dinamis -->
   <script>
   (function() {
     const canvas = document.getElementById('weather-canvas');
@@ -273,7 +320,6 @@ filtered.forEach(item => {
     window.addEventListener('resize', resize);
     resize();
 
-    // Deteksi jam lokal (0 - 23)
     const jam = new Date().getHours();
     let mode = 'malam';
     if (jam >= 5 && jam < 11) mode = 'pagi';
