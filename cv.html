@@ -138,98 +138,145 @@
         <input id="inKeahlian" type="text" placeholder="Contoh: Microsoft Office, Instalasi LAN, Komunikasi, Kerja Tim" oninput="updateCV()"
           class="w-full px-3 py-2 border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
       </div>
+
+      <!-- 2. Input Kota, Tanggal & Foto Tanda Tangan di Kertas -->
+      <div class="p-3 bg-slate-50 border border-slate-200 rounded-xl space-y-3">
+        <label class="block text-sm font-semibold text-slate-700">Tanggal &amp; Tanda Tangan</label>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="inKota" class="block text-xs font-semibold text-slate-700 mb-1">Kota Pembuatan</label>
+            <input id="inKota" type="text" value="Kediri" oninput="updateCV()"
+              class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+          <div>
+            <label for="inTanggal" class="block text-xs font-semibold text-slate-700 mb-1">Tanggal</label>
+            <input id="inTanggal" type="date" oninput="updateCV()"
+              class="w-full px-3 py-2 bg-white border border-slate-300 rounded-lg text-sm focus:ring-2 focus:ring-blue-500 focus:outline-none">
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-white border border-slate-300 rounded-lg text-xs font-medium text-slate-700 hover:bg-slate-100 transition">
+            📁 Pilih File TTD
+            <input type="file" id="ttdUpload" accept="image/*" class="hidden" onchange="prosesFotoTTD(event)">
+          </label>
+          <label class="cursor-pointer inline-flex items-center gap-1.5 px-3 py-1.5 bg-blue-900 text-white rounded-lg text-xs font-medium hover:bg-blue-800 transition">
+            📷 Foto TTD di Kertas
+            <input type="file" id="ttdCamera" accept="image/*" capture="environment" class="hidden" onchange="prosesFotoTTD(event)">
+          </label>
+          <button type="button" onclick="hapusTTD()" id="btnHapusTTD" class="hidden px-3 py-1.5 bg-red-50 text-red-600 border border-red-200 rounded-lg text-xs font-medium hover:bg-red-100 transition">
+            Hapus TTD
+          </button>
+        </div>
+        <p class="text-[11px] text-slate-500">
+          *Tips: Foto tanda tangan di kertas putih di tempat terang. Latar kertas akan otomatis dibuat transparan.
+        </p>
+      </div>
     </section>
 
     <!-- PANEL KANAN: Preview Dokumen CV -->
     <section id="cv-container" class="lg:col-span-7">
-      <div id="cv-paper" class="bg-white rounded-2xl shadow-md border border-slate-200 p-8 md:p-10 min-h-[780px] text-slate-900">
+      <div id="cv-paper" class="bg-white rounded-2xl shadow-md border border-slate-200 p-8 md:p-10 min-h-[780px] text-slate-900 flex flex-col justify-between">
 
-        <!-- 3. Header Preview CV: Judul Utama, Identitas & Pasfoto 3x4 -->
-        <div class="text-center border-b-2 border-slate-800 pb-2 mb-5">
-          <h1 class="text-2xl font-extrabold tracking-wide text-slate-900">CURRICULUM VITAE</h1>
-          <p class="text-xs uppercase tracking-widest text-slate-500 mt-0.5">Daftar Riwayat Hidup</p>
-        </div>
-
-        <div class="flex justify-between items-start gap-4 mb-6">
-          <div class="flex-1 text-sm text-slate-800 space-y-1.5">
-            <div class="flex">
-              <span class="w-32 shrink-0 font-semibold text-slate-600">Nama Lengkap</span>
-              <span class="mr-2">:</span>
-              <span id="prevNama" class="font-bold text-slate-900">Nama Lengkap</span>
-            </div>
-            <div class="flex">
-              <span class="w-32 shrink-0 font-semibold text-slate-600">Alamat</span>
-              <span class="mr-2">:</span>
-              <span id="prevAlamat">Purwoasri, Kab. Kediri, Jawa Timur</span>
-            </div>
-            <div class="flex">
-              <span class="w-32 shrink-0 font-semibold text-slate-600">No. HP / WA</span>
-              <span class="mr-2">:</span>
-              <span id="prevHp">0812xxxxxxxx</span>
-            </div>
-            <div class="flex">
-              <span class="w-32 shrink-0 font-semibold text-slate-600">Email</span>
-              <span class="mr-2">:</span>
-              <span id="prevEmail">email@contoh.com</span>
-            </div>
-          </div>
-
-          <!-- Bingkai Pasfoto 3x4 -->
-          <div class="shrink-0 w-[90px] h-[120px] border border-slate-300 rounded overflow-hidden bg-slate-100 flex items-center justify-center text-[10px] text-slate-400 text-center">
-            <img id="prevFoto" src="" alt="Foto Profil" class="w-full h-full object-cover hidden">
-            <span id="placeholderFoto">Foto<br>3 × 4</span>
-          </div>
-        </div>
-
-        <!-- Profil Singkat -->
-        <div class="mb-5">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">
-            Profil Singkat
-          </h2>
-          <p id="prevProfil" class="text-sm leading-relaxed text-slate-700">
-            Lulusan SMK Negeri 1 Purwoasri yang bersemangat, disiplin, dan siap berkontribusi secara profesional di dunia kerja.
-          </p>
-        </div>
-
-        <!-- Pendidikan -->
-        <div class="mb-5">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">
-            Pendidikan
-          </h2>
-          <div class="flex justify-between items-start gap-2 text-sm">
-            <div>
-              <p class="font-bold text-slate-900">SMK Negeri 1 Purwoasri</p>
-              <p id="prevJurusan" class="text-slate-600">Jurusan / Kompetensi Keahlian</p>
-            </div>
-            <p id="prevTahun" class="font-semibold text-slate-700 shrink-0">2023 - 2026</p>
-          </div>
-        </div>
-
-        <!-- Pengalaman PKL / Kerja -->
-        <div class="mb-5">
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">
-            Pengalaman PKL / Kerja
-          </h2>
-          <div id="prevPengalaman" class="text-sm leading-relaxed text-slate-700 space-y-1">
-            <p>Belum ada pengalaman yang diisi.</p>
-          </div>
-        </div>
-
-        <!-- Keahlian -->
         <div>
-          <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">
-            Keahlian
-          </h2>
-          <ul id="prevKeahlian" class="list-disc list-inside text-sm text-slate-700 space-y-1">
-            <li>Keahlian akan muncul di sini</li>
-          </ul>
+          <!-- 3. Header Preview CV: Judul Utama, Identitas & Pasfoto 3x4 -->
+          <div class="text-center border-b-2 border-slate-800 pb-2 mb-5">
+            <h1 class="text-2xl font-extrabold tracking-wide text-slate-900">CURRICULUM VITAE</h1>
+            <p class="text-xs uppercase tracking-widest text-slate-500 mt-0.5">Daftar Riwayat Hidup</p>
+          </div>
+
+          <div class="flex justify-between items-start gap-4 mb-6">
+            <div class="flex-1 text-sm text-slate-800 space-y-1.5">
+              <div class="flex">
+                <span class="w-32 shrink-0 font-semibold text-slate-600">Nama Lengkap</span>
+                <span class="mr-2">:</span>
+                <span id="prevNama" class="font-bold text-slate-900">Nama Lengkap</span>
+              </div>
+              <div class="flex">
+                <span class="w-32 shrink-0 font-semibold text-slate-600">Alamat</span>
+                <span class="mr-2">:</span>
+                <span id="prevAlamat">Purwoasri, Kab. Kediri, Jawa Timur</span>
+              </div>
+              <div class="flex">
+                <span class="w-32 shrink-0 font-semibold text-slate-600">No. HP / WA</span>
+                <span class="mr-2">:</span>
+                <span id="prevHp">0812xxxxxxxx</span>
+              </div>
+              <div class="flex">
+                <span class="w-32 shrink-0 font-semibold text-slate-600">Email</span>
+                <span class="mr-2">:</span>
+                <span id="prevEmail">email@contoh.com</span>
+              </div>
+            </div>
+
+            <!-- Bingkai Pasfoto 3x4 -->
+            <div class="shrink-0 w-[90px] h-[120px] border border-slate-300 rounded overflow-hidden bg-slate-100 flex items-center justify-center text-[10px] text-slate-400 text-center">
+              <img id="prevFoto" src="" alt="Foto Profil" class="w-full h-full object-cover hidden">
+              <span id="placeholderFoto">Foto<br>3 × 4</span>
+            </div>
+          </div>
+
+          <!-- Profil Singkat -->
+          <div class="mb-5">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">
+              Profil Singkat
+            </h2>
+            <p id="prevProfil" class="text-sm leading-relaxed text-slate-700">
+              Lulusan SMK Negeri 1 Purwoasri yang bersemangat, disiplin, dan siap berkontribusi secara profesional di dunia kerja.
+            </p>
+          </div>
+
+          <!-- Pendidikan -->
+          <div class="mb-5">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">
+              Pendidikan
+            </h2>
+            <div class="flex justify-between items-start gap-2 text-sm">
+              <div>
+                <p class="font-bold text-slate-900">SMK Negeri 1 Purwoasri</p>
+                <p id="prevJurusan" class="text-slate-600">Jurusan / Kompetensi Keahlian</p>
+              </div>
+              <p id="prevTahun" class="font-semibold text-slate-700 shrink-0">2023 - 2026</p>
+            </div>
+          </div>
+
+          <!-- Pengalaman PKL / Kerja -->
+          <div class="mb-5">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">
+              Pengalaman PKL / Kerja
+            </h2>
+            <div id="prevPengalaman" class="text-sm leading-relaxed text-slate-700 space-y-1">
+              <p>Belum ada pengalaman yang diisi.</p>
+            </div>
+          </div>
+
+          <!-- Keahlian -->
+          <div class="mb-5">
+            <h2 class="text-sm font-bold uppercase tracking-wider text-slate-900 border-b border-slate-300 pb-1 mb-2">
+              Keahlian
+            </h2>
+            <ul id="prevKeahlian" class="list-disc list-inside text-sm text-slate-700 space-y-1">
+              <li>Keahlian akan muncul di sini</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- 4. Blok Tanggal & Tanda Tangan di Bagian Bawah Kanan CV -->
+        <div class="mt-8 pt-4 flex justify-end">
+          <div class="text-center min-w-[200px] text-sm text-slate-800">
+            <p id="prevKotaTanggal">Kediri, 29 Desember 2026</p>
+            <p class="mt-1">Hormat saya,</p>
+            <div class="h-20 flex items-center justify-center my-1">
+              <img id="prevTTD" src="" alt="Tanda Tangan" class="hidden max-h-20 max-w-[180px] object-contain">
+            </div>
+            <p id="prevTTDNama" class="font-bold underline">Nama Lengkap</p>
+          </div>
         </div>
 
       </div>
     </section>
   </main>
 
-  <!-- 2. Modal Kamera Selfie -->
+  <!-- Modal Kamera Selfie -->
   <div id="modalKamera" class="fixed inset-0 bg-black/70 z-50 hidden items-center justify-center p-4 no-print">
     <div class="bg-white rounded-2xl max-w-sm w-full p-4 shadow-xl">
       <div class="flex justify-between items-center mb-3">
@@ -253,7 +300,7 @@
   </div>
   <canvas id="canvasSelfie" class="hidden"></canvas>
 
-  <!-- 4. Script Live Preview, Kamera Selfie & Upload Foto -->
+  <!-- Script Live Preview, Kamera Selfie, Upload Foto & Tanda Tangan -->
   <script>
     function updateCV() {
       const nama = document.getElementById('inNama').value.trim();
@@ -265,14 +312,29 @@
       const tahun = document.getElementById('inTahun').value.trim();
       const pengalaman = document.getElementById('inPengalaman').value.trim();
       const keahlian = document.getElementById('inKeahlian').value.trim();
+      const kota = document.getElementById('inKota').value.trim();
+      const tglRaw = document.getElementById('inTanggal').value;
 
       document.getElementById('prevNama').textContent = nama || 'Nama Lengkap';
+      document.getElementById('prevTTDNama').textContent = nama || 'Nama Lengkap';
       document.getElementById('prevHp').textContent = hp || '0812xxxxxxxx';
       document.getElementById('prevEmail').textContent = email || 'email@contoh.com';
       document.getElementById('prevAlamat').textContent = alamat || 'Purwoasri, Kab. Kediri, Jawa Timur';
       document.getElementById('prevProfil').textContent = profil || 'Lulusan SMK Negeri 1 Purwoasri yang bersemangat, disiplin, dan siap berkontribusi secara profesional di dunia kerja.';
       document.getElementById('prevJurusan').textContent = jurusan || 'Jurusan / Kompetensi Keahlian';
       document.getElementById('prevTahun').textContent = tahun || '2023 - 2026';
+
+      // Format Kota & Tanggal
+      let tglFormatted = '';
+      if (tglRaw) {
+        const d = new Date(tglRaw + 'T00:00:00');
+        tglFormatted = d.toLocaleDateString('id-ID', {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        });
+      }
+      document.getElementById('prevKotaTanggal').textContent = `${kota || 'Kediri'}${tglFormatted ? ', ' + tglFormatted : ''}`;
 
       // Pengalaman (multi baris)
       const prevPengalaman = document.getElementById('prevPengalaman');
@@ -305,7 +367,74 @@
       }
     }
 
-    // Kamera Selfie & Upload Foto Profil (3x4)
+    // Set tanggal hari ini secara otomatis saat halaman dibuka
+    document.addEventListener('DOMContentLoaded', () => {
+      const tglInput = document.getElementById('inTanggal');
+      if (tglInput && !tglInput.value) {
+        tglInput.value = new Date().toISOString().split('T')[0];
+      }
+      updateCV();
+    });
+
+    // --- FOTO TANDA TANGAN DARI KERTAS (OTOMATIS TRANSPARAN) ---
+    function prosesFotoTTD(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        const img = new Image();
+        img.onload = function() {
+          const canvas = document.createElement('canvas');
+          const ctx = canvas.getContext('2d');
+
+          const maxWidth = 600;
+          const scale = Math.min(1, maxWidth / img.width);
+          canvas.width = img.width * scale;
+          canvas.height = img.height * scale;
+
+          ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+          const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+          const data = imageData.data;
+
+          // Ubah warna kertas terang/abu-abu menjadi transparan & pertegas tinta
+          for (let i = 0; i < data.length; i += 4) {
+            const r = data[i];
+            const g = data[i + 1];
+            const b = data[i + 2];
+            const brightness = (r + g + b) / 3;
+
+            if (brightness > 155) {
+              data[i + 3] = 0; // transparan
+            } else {
+              data[i] = Math.max(0, r - 40);
+              data[i + 1] = Math.max(0, g - 40);
+              data[i + 2] = Math.max(0, b - 40);
+            }
+          }
+
+          ctx.putImageData(imageData, 0, 0);
+
+          const prevTTD = document.getElementById('prevTTD');
+          prevTTD.src = canvas.toDataURL('image/png');
+          prevTTD.classList.remove('hidden');
+          document.getElementById('btnHapusTTD').classList.remove('hidden');
+        };
+        img.src = e.target.result;
+      };
+      reader.readAsDataURL(file);
+    }
+
+    function hapusTTD() {
+      document.getElementById('ttdUpload').value = '';
+      document.getElementById('ttdCamera').value = '';
+      const prevTTD = document.getElementById('prevTTD');
+      prevTTD.src = '';
+      prevTTD.classList.add('hidden');
+      document.getElementById('btnHapusTTD').classList.add('hidden');
+    }
+
+    // --- KAMERA SELFIE & UPLOAD FOTO PROFIL (3x4) ---
     let mediaStream = null;
 
     function setPreviewFoto(dataUrl) {
