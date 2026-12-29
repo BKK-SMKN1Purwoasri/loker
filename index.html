@@ -271,11 +271,19 @@
         'bg-rose-100/95 border-rose-300'
       ];
 
-      filtered.forEach(item => {
-        const link = item.link_daftar || '#';
-        const warnaAcak = warnaKartu[Math.floor(Math.random() * warnaKartu.length)];
+filtered.forEach(item => {
+  let link = item.link_daftar || '#';
+  // Khusus Karir.com: jika URL masih mengarah ke search-lowongan tanpa keyword,
+  // otomatis tambahkan ?keyword=<judul posisi> agar langsung mencari loker yang sesuai.
+  if (link.includes('karir.com/search-lowongan') && !link.includes('keyword=')) {
+    const keyword = encodeURIComponent(String(item.posisi || '').trim());
+    if (keyword) {
+      link += (link.includes('?') ? '&' : '?') + 'keyword=' + keyword;
+    }
+  }
+  const warnaAcak = warnaKartu[Math.floor(Math.random() * warnaKartu.length)];
 
-        const card = document.createElement('article');
+  const card = document.createElement('article');
         card.className = `${warnaAcak} rounded-2xl shadow-md border p-5 flex flex-col justify-between hover:shadow-lg transition`;
         card.innerHTML = `
           <div>
