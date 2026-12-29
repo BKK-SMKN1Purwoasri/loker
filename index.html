@@ -156,18 +156,22 @@
       }
     }
 
-    function renderLoker() {
-      const q = document.getElementById('searchInput').value.toLowerCase().trim();
-      const loc = document.getElementById('filterLokasi').value.toLowerCase();
-      const src = document.getElementById('filterSumber').value.toLowerCase();
+  function renderLoker() {
+    const q = document.getElementById('searchInput').value.toLowerCase().trim();
+    const loc = document.getElementById('filterLokasi').value.toLowerCase();
+    const src = document.getElementById('filterSumber').value.toLowerCase();
 
-      const filtered = semuaLoker.filter(item => {
-        const text = `${item.posisi || ''} ${item.perusahaan || ''} ${item.lokasi || ''} ${item.jurusan_terkait || ''}`.toLowerCase();
-        const matchQ = !q || text.includes(q);
-        const matchLoc = !loc || String(item.kategori_lokasi || '').toLowerCase() === loc;
-        const matchSrc = !src || String(item.sumber || '').toLowerCase() === src;
-        return matchQ && matchLoc && matchSrc;
-      });
+    const filtered = semuaLoker.filter(item => {
+    const text = `${item.posisi || ''} ${item.perusahaan || ''} ${item.lokasi || ''} ${item.jurusan_terkait || ''}`.toLowerCase();
+    const matchQ = !q || text.includes(q);
+
+    // Lebih fleksibel: cek kategori_lokasi, kategori, atau isi teks lokasi
+    const itemKat = String(item.kategori_lokasi || item.kategori || item.lokasi || '').toLowerCase();
+    const matchLoc = !loc || itemKat.includes(loc) || (loc === 'dalam kediri' && itemKat.includes('kediri')) || (loc === 'luar kediri' && !itemKat.includes('kediri'));
+
+    const matchSrc = !src || String(item.sumber || '').toLowerCase() === src;
+    return matchQ && matchLoc && matchSrc;
+  });
 
       const grid = document.getElementById('lokerGrid');
       const empty = document.getElementById('emptyState');
