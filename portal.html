@@ -160,13 +160,18 @@
       <!-- PANEL ADMIN (Hanya muncul jika role === 'admin') -->
       <div id="admin-panel" class="hidden space-y-6">
 
-        <!-- Tambah Loker Baru & Bersihkan Kedaluwarsa -->
+        <!-- Tambah Loker Baru, Sinkronisasi Workflow & Bersihkan Kedaluwarsa -->
         <div class="bg-white p-6 rounded-xl border border-slate-200 shadow-sm">
           <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-2 border-b pb-3 mb-4">
             <h3 class="text-lg font-bold text-slate-900">Panel Admin: Manajemen Loker</h3>
-            <button type="button" onclick="handleCleanExpired()" class="px-3.5 py-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold rounded-lg cursor-pointer">
-              🧹 Bersihkan Loker Kedaluwarsa
-            </button>
+            <div class="flex flex-wrap gap-2">
+              <button type="button" onclick="handleRunWorkflow(this)" class="px-3.5 py-2 bg-indigo-100 hover:bg-indigo-200 text-indigo-800 text-xs font-bold rounded-lg cursor-pointer transition">
+                🔄 Sinkronisasi Loker (Run Workflow)
+              </button>
+              <button type="button" onclick="handleCleanExpired()" class="px-3.5 py-2 bg-rose-100 hover:bg-rose-200 text-rose-800 text-xs font-bold rounded-lg cursor-pointer transition">
+                🧹 Bersihkan Loker Kedaluwarsa
+              </button>
+            </div>
           </div>
           <form id="form-loker" onsubmit="handleAddLoker(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
@@ -486,6 +491,27 @@
         showAlert(res.message, 'success');
       } else {
         showAlert(res.message, 'error');
+      }
+    }
+
+    async function handleRunWorkflow(btn) {
+      if (!confirm('Jalankan sinkronisasi data loker ke halaman utama sekarang?')) return;
+      const token = localStorage.getItem('bkk_token');
+      const originalText = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = '⏳ Memicu...';
+      try {
+        const res = await postAPI({ action: 'run_workflow', token });
+        if (res.success) {
+          showAlert(res.message, 'success');
+        } else {
+          showAlert(res.message, 'error');
+        }
+      } catch (err) {
+        showAlert('Gagal memicu workflow: ' + err.message, 'error');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = originalText;
       }
     }
 
