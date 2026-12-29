@@ -132,30 +132,38 @@
   <script>
     let semuaLoker = [];
 
-    async function loadLoker() {
-      try {
-        const res = await fetch('loker.json?t=' + Date.now());
-        if (!res.ok) throw new Error('Gagal memuat loker.json');
-        const data = await res.json();
-        semuaLoker = Array.isArray(data) ? data.filter(item => String(item.status || 'Aktif').toLowerCase() === 'aktif') : [];
+async function loadLoker() {
+  try {
+    const res = await fetch('loker.json?t=' + Date.now());
+    if (!res.ok) throw new Error('HTTP ' + res.status + ' saat memuat loker.json');
+    const json = await res.json();
 
-        // Isi dropdown sumber secara dinamis
-        const sumberSet = new Set(semuaLoker.map(l => (l.sumber || '').trim()).filter(Boolean));
-        const selectSumber = document.getElementById('filterSumber');
-        sumberSet.forEach(s => {
-          const opt = document.createElement('option');
-          opt.value = s;
-          opt.textContent = s;
-          selectSumber.appendChild(opt);
-        });
+    // Otomatis deteksi apakah JSON berupa array langsung [...] atau dibungkus objek
+    const rawList = Array.isArray(json)
+      ? json
+      : (json.data || json.loker || json.items || []);
 
-        renderLoker();
-      } catch (err) {
-        document.getElementById('infoJumlah').textContent = 'Gagal memuat data lowongan.';
-        console.error(err);
-      }
-    }
+    semuaLoker = rawList.filter(item =>
+      String(item.status || 'Aktif').trim().toLowerCase() === 'aktif'
+    );
 
+    // Isi dropdown sumber secara dinamis (hindari duplikat)
+    const selectSumber = document.getElementById('filterSumber');
+    selectSumber.innerHTML = '<option value="">Semua Sumber</option>';
+    const sumberSet = new Set(semuaLoker.map(l => String(l.sumber || '').trim()).filter(Boolean));
+    sumberSet.forEach(s => {
+      const opt = document.createElement('option');
+      opt.value = s;
+      opt.textContent = s;
+      selectSumber.appendChild(opt);
+    });
+
+    renderLoker();
+  } catch (err) {
+    document.getElementById('infoJumlah').textContent = 'Gagal memuat loker.json (' + err.message + ')';
+    console.error(err);
+  }
+}
   function renderLoker() {
     const q = document.getElementById('searchInput').value.toLowerCase().trim();
     const loc = document.getElementById('filterLokasi').value.toLowerCase();
