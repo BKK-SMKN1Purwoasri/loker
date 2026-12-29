@@ -10,13 +10,27 @@
 </head>
 <body class="bg-slate-100 text-slate-800 font-sans min-h-screen flex flex-col">
 
-  <!-- NAVBAR -->
+<!-- NAVBAR -->
   <header class="bg-blue-900 text-white shadow">
-    <div class="max-w-5xl mx-auto px-4 py-4 flex justify-between items-center">
-      <div>
+    <div class="max-w-5xl mx-auto px-4 py-3 flex flex-col md:flex-row justify-between items-center gap-3">
+      
+      <!-- KIRI: Judul Portal -->
+      <div class="text-center md:text-left">
         <h1 class="text-lg font-bold">Portal Alumni &amp; Admin</h1>
         <p class="text-blue-200 text-xs">BKK SMK Negeri 1 Purwoasri</p>
       </div>
+
+      <!-- TENGAH: 3 Logo Resmi Berdampingan -->
+      <div class="flex items-center justify-center gap-3 sm:gap-4 bg-white/10 px-4 py-1.5 rounded-xl border border-white/15">
+        <img src="logo_jatim.png" alt="Logo Jawa Timur"
+             class="h-8 sm:h-10 w-auto object-contain drop-shadow" />
+        <img src="logo_smk.png" alt="Logo SMKN 1 Purwoasri"
+             class="h-8 sm:h-10 w-auto object-contain drop-shadow" />
+        <img src="bkk_pwa.png" alt="Logo BKK SMKN 1 Purwoasri"
+             class="h-8 sm:h-10 w-auto object-contain drop-shadow" />
+      </div>
+
+      <!-- KANAN: Tombol Aksi -->
       <div class="flex gap-2 text-sm">
         <a href="index.html" class="px-3 py-1.5 bg-blue-800 hover:bg-blue-700 rounded-lg">← Loker</a>
         <a href="cv.html" class="px-3 py-1.5 bg-emerald-500 hover:bg-emerald-600 rounded-lg font-semibold">Buat CV</a>
@@ -24,6 +38,7 @@
           Keluar
         </button>
       </div>
+
     </div>
   </header>
 
