@@ -64,22 +64,39 @@
   <canvas id="weather-canvas"></canvas>
 
   <!-- Header Navbar -->
-  <header class="bg-blue-950/90 backdrop-blur-md text-white shadow-md sticky top-0 z-30">
-    <div class="max-w-7xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
-      <div>
-        <h1 class="text-xl md:text-2xl font-bold tracking-tight">BKK SMKN 1 Purwoasri</h1>
-        <p class="text-xs text-blue-200">Portal Informasi Lowongan Kerja Resmi &amp; Terkini</p>
-      </div>
-      <div class="flex flex-wrap items-center gap-2">
-        <a href="cv.html" class="px-4 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg text-sm font-semibold shadow transition">
-          📝 Buat CV ATS
-        </a>
-        <a href="portal.html" class="px-3.5 py-2 bg-blue-800 hover:bg-blue-700 text-white rounded-lg text-sm font-medium transition">
-  Sign In / Sign Up
-</a>
-      </div>
+  <header class="bg-blue-950/95 backdrop-blur-sm text-white shadow-md sticky top-0 z-30">
+  <div class="max-w-7xl mx-auto px-4 py-3 flex flex-col md:flex-row items-center justify-between gap-3">
+    
+    <!-- KIRI: Judul Portal -->
+    <div class="text-center md:text-left">
+      <h1 class="text-xl sm:text-2xl font-bold tracking-tight">BKK SMKN 1 Purwoasri</h1>
+      <p class="text-blue-200 text-xs">Portal Informasi Lowongan Kerja Resmi &amp; Terkini</p>
     </div>
-  </header>
+
+    <!-- TENGAH: 3 Logo Resmi Berdampingan -->
+    <div class="flex items-center justify-center gap-3 sm:gap-4 bg-white/10 px-4 py-1.5 rounded-xl border border-white/15">
+      <img src="logo_jatim.png" alt="Logo Jawa Timur"
+           class="h-9 sm:h-11 w-auto object-contain drop-shadow" />
+      <img src="logo_smk.png" alt="Logo SMKN 1 Purwoasri"
+           class="h-9 sm:h-11 w-auto object-contain drop-shadow" />
+      <img src="bkk_pwa.png" alt="Logo BKK SMKN 1 Purwoasri"
+           class="h-9 sm:h-11 w-auto object-contain drop-shadow" />
+    </div>
+
+    <!-- KANAN: Tombol Aksi -->
+    <div class="flex items-center gap-2.5 text-sm">
+      <a href="cv.html"
+         class="px-3.5 py-2 bg-emerald-600 hover:bg-emerald-500 text-white rounded-lg font-semibold transition flex items-center gap-1.5">
+        Buat CV ATS
+      </a>
+      <a href="portal.html"
+         class="px-3.5 py-2 bg-blue-700 hover:bg-blue-600 text-white rounded-lg font-semibold transition">
+        Sign In / Sign Up
+      </a>
+    </div>
+
+  </div>
+</header>
 
   <!-- Konten Utama -->
   <main class="max-w-7xl mx-auto px-4 py-6">
