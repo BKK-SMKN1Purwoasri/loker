@@ -1,6 +1,6 @@
 {
-  "last_updated": "2026-12-30 13:57 UTC",
-  "total": 289,
+  "last_updated": "2026-12-30 20:39 UTC",
+  "total": 294,
   "data": [
     {
       "id_loker": "WEB-1798504877004-334",
@@ -3467,6 +3467,66 @@
       "jurusan_terkait": "SMA/SMK",
       "sumber": "glints",
       "link_daftar": "https://glints.com/id/opportunities/jobs/petugas-kebersihan-cleaning-service/47323974-f52b-4e30-a823-d5c9ac12d896?utm_referrer=explore&traceInfo=8d845e81-0783-45c8-9f17-bec9fa859f48",
+      "deadline": "2027-01-12T17:00:00.000Z",
+      "status": "Aktif"
+    },
+    {
+      "id_loker": "WEB-1798652467063-62",
+      "posisi": "Crew Outlet",
+      "perusahaan": "Krezz Wafa Fried Chiken",
+      "lokasi": "Pasuruan, Jawa Timur",
+      "kategori_lokasi": "Luar Kediri",
+      "jurusan_terkait": "Semua Jurusan",
+      "sumber": "jobstreet",
+      "link_daftar": "https://id.jobstreet.com/id/job/96708501?type=standard&ref=search-standalone&origin=cardTitle",
+      "deadline": "2027-01-12T17:00:00.000Z",
+      "status": "Aktif"
+    },
+    {
+      "id_loker": "WEB-1798652467550-813",
+      "posisi": "LEADER OUTLET GEPREKINAJA KUTHI BOGOREJO TUBAN",
+      "perusahaan": "Geprekin Fried Chicken",
+      "lokasi": "Tuban, Jawa Timur",
+      "kategori_lokasi": "Luar Kediri",
+      "jurusan_terkait": "Semua Jurusan",
+      "sumber": "jobstreet",
+      "link_daftar": "https://id.jobstreet.com/id/job/96708624?type=standard&ref=search-standalone&origin=cardTitle",
+      "deadline": "2027-01-12T17:00:00.000Z",
+      "status": "Aktif"
+    },
+    {
+      "id_loker": "WEB-1798652468408-751",
+      "posisi": "LEADER OUTLET GEPREKINAJA RAYA TUKUM LUMAJANG",
+      "perusahaan": "Geprekin Fried Chicken",
+      "lokasi": "Lumajang, Jawa Timur",
+      "kategori_lokasi": "Luar Kediri",
+      "jurusan_terkait": "Semua Jurusan",
+      "sumber": "jobstreet",
+      "link_daftar": "https://id.jobstreet.com/id/job/96708645?type=standard&ref=search-standalone&origin=cardTitle",
+      "deadline": "2027-01-12T17:00:00.000Z",
+      "status": "Aktif"
+    },
+    {
+      "id_loker": "WEB-1798652468587-343",
+      "posisi": "Grand Opening - Mie Mapan Pasuruan",
+      "perusahaan": "Mapan Group",
+      "lokasi": "Pasuruan, Jawa Timur",
+      "kategori_lokasi": "Luar Kediri",
+      "jurusan_terkait": "Semua Jurusan",
+      "sumber": "jobstreet",
+      "link_daftar": "https://id.jobstreet.com/id/job/96708519?type=standard&ref=search-standalone&origin=cardTitle",
+      "deadline": "2027-01-12T17:00:00.000Z",
+      "status": "Aktif"
+    },
+    {
+      "id_loker": "WEB-1798652468952-977",
+      "posisi": "Staff Teknisi Pasuruan",
+      "perusahaan": "DUA PENDEKAR AYAM",
+      "lokasi": "Kabupaten Pasuruan, Jawa Timur",
+      "kategori_lokasi": "Luar Kediri",
+      "jurusan_terkait": "Teknik Elektro/Elektronik",
+      "sumber": "jobstreet",
+      "link_daftar": "https://id.jobstreet.com/id/job/96504341?type=standard&ref=search-standalone&origin=cardTitle",
       "deadline": "2027-01-12T17:00:00.000Z",
       "status": "Aktif"
     }
